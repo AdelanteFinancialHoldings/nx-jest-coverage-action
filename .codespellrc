@@ -1,0 +1,3 @@
+[codespell]
+# Package integrity values are Base64, not prose. Keep the rest of each line checked.
+ignore-regex = (?<=integrity: )sha512-[A-Za-z0-9+/]{86}==
