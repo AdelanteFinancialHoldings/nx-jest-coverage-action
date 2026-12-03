@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from '@jest/globals'
+import { afterEach, beforeEach, describe, expect, it } from '@jest/globals'
 import {
   mockCoverageSummary,
   mockEmptyCoverageSummary,
@@ -13,7 +13,7 @@ const mockDate = new Date('2023-01-01T12:00:00Z')
 const originalDate = global.Date
 
 describe('generate-report', () => {
-  beforeAll(() => {
+  beforeEach(() => {
     // Mock Date constructor to return a fixed date
     global.Date = class extends Date {
       constructor() {
@@ -26,7 +26,7 @@ describe('generate-report', () => {
     } as typeof global.Date
   })
 
-  afterAll(() => {
+  afterEach(() => {
     // Restore original Date
     global.Date = originalDate
   })
